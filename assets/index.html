@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Atividade de Pesquisa – Serverless & Azure Functions</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<header>
+  <h1>Atividade de Pesquisa: Serverless Computing & Azure Functions</h1>
+ 
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#pagina1" class="active">Página 1 – Conceitos Fundamentais</a></li>
+    <li><a href="#pagina2">Página 2 – Azure Functions</a></li>
+    <li><a href="#pagina3">Página 3 – Casos de Uso e Integrações</a></li>
+  </ul>
+</nav>
+
+<main class="container">
+
+  <!-- PÁGINA 1 -->
+  <section id="pagina1">
+    <h2>🔷 Página 1 – Conceitos Fundamentais</h2>
+
+    <h3>🔹 O que é Serverless Computing?</h3>
+    <p>
+      <strong>Serverless Computing</strong> é um modelo de computação em nuvem onde o provedor (como Microsoft Azure, AWS ou Google Cloud) gerencia automaticamente a infraestrutura necessária para executar e escalar aplicações. O desenvolvedor escreve apenas o código da função ou lógica de negócio — sem se preocupar com servidores, provisionamento, escalonamento ou manutenção.
+    </p>
+    <p>
+      Apesar do nome “serverless” (sem servidor), servidores <em>existem</em>, mas são abstraídos do desenvolvedor. O código é executado em resposta a eventos (como upload de arquivo, requisição HTTP, mensagens em fila), e o usuário paga apenas pelo tempo de execução (geralmente por milissegundos).
+    </p>
+    <img 
+      src="/assets/img/serverless.png" 
+      alt="Ilustração de arquitetura serverless: eventos → funções → serviços"
+      title="Fonte: Microsoft Azure Architecture Center"
+    />
+
+    <h3>🔹 Vantagens e Desvantagens do Modelo Serverless</h3>
+    
+    <div class="grid">
+      <div class="card">
+        <h4>✅ Vantagens</h4>
+        <ul>
+          <li><strong>Escalabilidade automática:</strong> o provedor escala horizontalmente conforme a demanda.</li>
+          <li><strong>Custo eficiente:</strong> paga-se apenas pelo tempo de execução, não por servidores ociosos.</li>
+          <li><strong>Menor operação (DevOps reduzido):</strong> sem atualizações de SO, patching, balanceamento.</li>
+          <li><strong>Foco no código:</strong> desenvolvedores focam na lógica de negócio.</li>
+          <li><strong>Alta disponibilidade:</strong> gerenciada pelo provedor de nuvem.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>❌ Desvantagens</h4>
+        <ul>
+          <li><strong>Cold start:</strong> latência inicial ao ativar uma função inativa.</li>
+          <li><strong>Limitações de tempo:</strong> funções têm timeout (ex: Azure Functions: até 10 min em plano Consumption).</li>
+          <li><strong>Vendor lock-in:</strong> dependência de serviços específicos do provedor (ex: triggers do Azure).</li>
+          <li><strong>Monitoramento complexo:</strong> depuração distribuída exige ferramentas como Application Insights.</li>
+          <li><strong>Não ideal para cargas contínuas:</strong> melhor para cargas esporádicas/event-driven.</li>
+        </ul>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- PÁGINA 2 -->
+  <section id="pagina2">
+    <h2>🔷 Página 2 – Azure Functions</h2>
+
+    <h3>🔹 O que é o Azure Functions?</h3>
+    <p>
+      O <strong>Azure Functions</strong> é um serviço <em>serverless</em> da Microsoft Azure que permite executar pequenos trechos de código (funções) sem precisar provisionar ou gerenciar infraestrutura. É ideal para processamento assíncrono, integração de sistemas, automação e APIs leves.
+    </p>
+    <p>
+      Cada função é acionada por um <strong>trigger</strong> (gatilho), como uma requisição HTTP, mensagem em fila, alteração em banco de dados, etc.
+    </p>
+
+    <h3>🔹 Execução sob demanda em uma Function App</h3>
+    <p>
+      Uma <strong>Function App</strong> é o contêiner lógico para funções do Azure. No <strong>plano Consumption</strong> (padrão serverless), a execução ocorre sob demanda:
+    </p>
+    <ul>
+      <li>Quando o trigger é ativado, o Azure aloca recursos automaticamente.</li>
+      <li>A função é executada em um ambiente isolado (sandbox).</li>
+      <li>Após a conclusão, os recursos são liberados.</li>
+      <li>A cobrança é feita por número de execuções + tempo de CPU (em GB-s).</li>
+    </ul>
+
+    <h3>🔹 Triggers e Bindings (com exemplos)</h3>
+    <p>
+      - <strong>Trigger:</strong> define <em>quando</em> uma função é executada.<br>
+      - <strong>Binding:</strong> define <em>como</em> dados entram (input) ou saem (output) da função.
+    </p>
+    <div class="grid">
+      <div class="card">
+        <h4>📌 Exemplo de Trigger</h4>
+        <p><strong>HTTP Trigger:</strong> função acionada ao receber uma requisição POST em <code>https://minhaapp.azurewebsites.net/api/ProcessaPedido</code>.</p>
+      </div>
+      <div class="card">
+        <h4>📌 Exemplo de Binding</h4>
+        <p><strong>Output Binding para Azure Queue:</strong> após processar um pedido, a função escreve uma mensagem em uma fila para envio de e-mail.</p>
+      </div>
+    </div>
+
+    <h3>🔹 Linguagens compatíveis</h3>
+    <p>O Azure Functions suporta diversas linguagens. Duas amplamente usadas são:</p>
+    <ul>
+      <li><strong>C#</strong> (com suporte a .NET 6, .NET 7, .NET 8 — ideal para empresas .NET)</li>
+      <li><strong>JavaScript/TypeScript</strong> (Node.js — ideal para equipes full-stack modernas)</li>
+    </ul>
+    <p>Outras: Python, Java, PowerShell, e até Custom Handlers (ex: Go, Rust).</p>
+
+    <h3>🔹 Modelo de cobrança</h3>
+    <p>O Azure Functions oferece três planos principais:</p>
+    <ul>
+      <li><strong>Consumption Plan (Serverless):</strong> 
+        <ul>
+          <li>Gratuito: 1 milhão de execuções/mês + 400.000 GB-s.</li>
+          <li>Após isso: ~R$ 0,000035 por execução + R$ 0,000014 por GB-s (valores aproximados — verificar <a href="https://azure.microsoft.com/pt-br/pricing/details/functions/" target="_blank">Azure Pricing Calculator</a>).</li>
+        </ul>
+      </li>
+      <li><strong>Premium Plan:</strong> para evitar cold starts e maior tempo de execução (até 60 min).</li>
+      <li><strong>Dedicated (App Service Plan):</strong> executado em VMs fixas (não serverless, mas mais controle).</li>
+    </ul>
+    <img 
+      src="/assets/img/20190403-pp1-SKUComparison_2.webp" 
+      alt="Comparação de planos: Consumption vs Premium vs Dedicated"
+      title="Fonte: Microsoft Docs"
+    />
+
+  </section>
+
+  <!-- PÁGINA 3 -->
+  <section id="pagina3">
+    <h2>🔷 Página 3 – Casos de Uso e Integrações</h2>
+
+    <h3>🔹 Dois exemplos reais de uso do Azure Functions</h3>
+    <div class="grid">
+      <div class="card">
+        <h4>1. Contoso Retail (exemplo fictício baseado em casos reais)</h4>
+        <p>Usa Azure Functions para processar uploads de imagens de produtos em um site de e-commerce: quando um novo arquivo é adicionado ao <strong>Azure Blob Storage</strong>, uma função é acionada, redimensiona a imagem, gera miniaturas e atualiza o catálogo no <strong>Azure Cosmos DB</strong>.</p>
+      </div>
+      <div class="card">
+        <h4>2. Maersk (empresa real)</h4>
+        <p>A transportadora usa Functions para monitorar sensores IoT em contêineres: dados de temperatura/humidade são enviados ao <strong>Azure IoT Hub</strong>, acionam uma função que valida limites e dispara alertas no <strong>Microsoft Teams</strong> se houver anomalias.</p>
+        <p><em>Fonte: <a href="https://customers.microsoft.com/pt-br/story/maersk-transportation-logistics-azure-iot" target="_blank">Microsoft Customer Stories</a></em></p>
+      </div>
+    </div>
+
+    <h3>🔹 Serviços do Azure integráveis com Functions</h3>
+    <p>Funções podem se integrar com dezenas de serviços. Alguns principais:</p>
+    <ul>
+      <li><strong>Azure Blob Storage / Queue / Table Storage</strong></li>
+      <li><strong>Azure Cosmos DB</strong> (NoSQL)</li>
+      <li><strong>Azure SQL Database</strong></li>
+      <li><strong>Azure Event Grid / Event Hubs</strong> (para arquiteturas orientadas a eventos)</li>
+      <li><strong>Azure Service Bus</strong></li>
+      <li><strong>Azure Logic Apps</strong> (orchestração)</li>
+      <li><strong>Azure Key Vault</strong> (segurança)</li>
+      <li><strong>Microsoft Graph</strong> (acesso a dados do Office 365)</li>
+    </ul>
+
+    <h3>🔹 Fluxo hipotético de automação (sem passo a passo)</h3>
+    <p><strong>Cenário:</strong> Enviar e-mail automático quando um novo arquivo for carregado no Azure Storage.</p>
+    
+    <div class="highlight-box">
+      <h4>🔷 Componentes do Fluxo:</h4>
+      <ol>
+        <li><strong>Azure Blob Storage</strong> — onde os arquivos são enviados (ex: pasta <code>/uploads</code>)</li>
+        <li><strong>Azure Function</strong> com <em>Blob Trigger</em> — monitora a pasta e é acionada automaticamente ao novo upload</li>
+        <li><strong>Azure Function Binding Output</strong> para <strong>SendGrid</strong> — serviço de envio de e-mails</li>
+        <li><strong>SendGrid</strong> — envia notificação por e-mail para o administrador com nome do arquivo e link</li>
+      </ol>
+    </div>
+    <img 
+      src="/assets/img/azure-serverless-architecture-xenonstack.png" 
+      alt="Fluxo: Upload → Blob Trigger → Function → SendGrid → Email"
+      title="Arquitetura serverless típica"
+    />
+
+  </section>
+
+</main>
+
+<footer>
+  <p>Atividade de Pesquisa – Juan Jose Mancilla Callejas | Fontes: Microsoft Docs, Azure Architecture Center, NIST</p>
+  <p>Imagens: licenciadas sob <a href="https://learn.microsoft.com/legal/termsofuse" target="_blank">Termos de Uso da Microsoft</a> (uso educacional permitido)</p>
+</footer>
+
+<script src="/assets/scrip.js"></script>
+
+</body>
+</html>
